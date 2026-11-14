@@ -4,9 +4,11 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\FakePaymentController;
+use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\RepairController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\SaleController;
 use App\Http\Controllers\Api\StockMovementController;
 use App\Http\Controllers\Api\StripeWebhookController;
@@ -61,6 +63,14 @@ Route::prefix('v1')->group(function () {
         */
         Route::get('orders/mine', [SaleController::class, 'mine']);
         Route::get('orders/mine/{sale}', [SaleController::class, 'mineShow']);
+
+        /*
+        | Authenticated customer — favoritos y reseñas
+        */
+        Route::get('favorites', [FavoriteController::class, 'index']);
+        Route::post('favorites', [FavoriteController::class, 'store']);
+        Route::delete('favorites/{product}', [FavoriteController::class, 'destroy']);
+        Route::post('reviews', [ReviewController::class, 'store'])->middleware('throttle:10,1');
 
         /*
         | Admin only — user management

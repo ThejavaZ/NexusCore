@@ -90,11 +90,18 @@ class ProductController extends Controller
     }
 
     /**
-     * Public product detail by slug.
+     * Public product detail by slug — incluye reseñas y promedio.
      */
     public function show(string $slug): JsonResponse
     {
-        $product = Product::with('category')->where('slug', $slug)->firstOrFail();
+        $product = Product::with([
+            'category',
+            'reviews' => fn ($q) => $q->latest()->with('user:id,name'),
+        ])
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return response()->json([
             'success' => true,

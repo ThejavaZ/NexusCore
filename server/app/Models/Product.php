@@ -54,6 +54,14 @@ class Product extends Model
         return $this->hasMany(SaleDetail::class);
     }
 
+    /**
+     * @return HasMany<ProductReview, $this>
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
     public function scopeWithStock($query)
     {
         return $query->where('stock', '>', 0);
